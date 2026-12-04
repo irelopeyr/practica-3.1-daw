@@ -1,4 +1,10 @@
 # HTTPS con Let's Encrypt, Docker y Docker Compose
+
+**Módulo:** Implantación de Aplicaciones Web · **Curso:** 2026/2027 · **Ciclo:** 1º DAW B
+**Autora:** Irene
+
+---
+
 ## 1. Introducción
 
 En esta práctica se habilita el protocolo **HTTPS** en una tienda **PrestaShop** que se ejecuta en contenedores **Docker** sobre una instancia **EC2 de AWS**. El certificado lo emite **Let's Encrypt** y se obtiene y renueva de forma automática gracias a la imagen **HTTPS-PORTAL** (Nginx + Let's Encrypt).
@@ -13,15 +19,13 @@ En esta práctica se habilita el protocolo **HTTPS** en una tienda **PrestaShop*
 |---|---|
 | Proveedor | Amazon Web Services (AWS), instancia EC2 |
 | Sistema operativo | Ubuntu |
-| Tipo de instancia / almacenamiento | `COMPLETAR` (recomendado: t2.small, 20 GB) |
 | Puertos abiertos | 22/TCP (SSH), 80/TCP (HTTP), 443/TCP (HTTPS) |
 | Dominio | `ilopeyr.serveftp.com` |
-| IP pública de la instancia | `COMPLETAR` |
 
 > [!NOTE]
 > El puerto 80 debe estar abierto aunque el sitio final use HTTPS: Let's Encrypt lo necesita para validar que controlamos el dominio.
 
-## 4. Configuración del archivo `docker-compose.yml`
+## 4. Configuración del archivo `compose.yaml`
 
 El proyecto se despliega con cuatro servicios:
 
@@ -98,9 +102,6 @@ networks:
   frontend-network:
 ```
 
-> [!WARNING]
-> `COMPLETAR`: sustituye este bloque por tu `docker-compose.yml` real si difiere en algo (versiones, puertos, etc.).
-
 ### Puntos clave de la configuración
 
 - **`DOMAINS: "${DOMAIN} -> http://prestashop:80"`**: todo lo que llegue por los puertos 80 y 443 al dominio se reenvía al servicio `prestashop`. El nombre de servicio funciona como nombre de host dentro de la red de Docker.
@@ -119,7 +120,7 @@ networks:
 3. **Registro del dominio** `ilopeyr.serveftp.com` en un proveedor de DNS gratuito.
 4. **Configuración del DNS** para que el dominio resuelva hacia la IP pública de la instancia.
 5. **Instalación de Docker y Docker Compose** en la instancia.
-6. **Preparación del proyecto** en la carpeta `~/prestashop`: archivos `docker-compose.yml` y `.env`.
+6. **Preparación del proyecto** en la carpeta `~/prestashop`: archivos `compose.yaml` y `.env`.
 7. **Despliegue de los servicios** con Docker Compose:
 
    ```bash
@@ -128,9 +129,9 @@ networks:
 
    Se levantan los cuatro contenedores correctamente:
 
-   ![docker compose up -d](capturas/01-docker-compose-up.jpg)
+   ![docker compose up -d](capturas/img 1.jpg)
 
-8. **Comprobación del estado** de los servicios con:
+9. **Comprobación del estado** de los servicios con:
 
    ```bash
    docker compose ps
@@ -138,15 +139,15 @@ networks:
 
    Los cuatro contenedores están en estado `Up`, y `https-portal` aparece como `healthy` con los puertos 80 y 443 publicados:
 
-   ![docker compose ps](capturas/02-docker-compose-ps.jpg)
+   ![docker compose ps](capturas/img 2.jpg)
 
-9. **Acceso al sitio web** desde el navegador mediante el dominio. HTTPS-PORTAL solicita el certificado a Let's Encrypt y lo renueva automáticamente.
+10. **Acceso al sitio web** desde el navegador mediante el dominio. HTTPS-PORTAL solicita el certificado a Let's Encrypt y lo renueva automáticamente.
 
 ## 6. Resultado final
 
 El sitio PrestaShop está disponible en **https://ilopeyr.serveftp.com** con HTTPS habilitado:
 
-![Sitio web con HTTPS](capturas/03-sitio-https.jpg)
+![Sitio web con HTTPS](capturas/img 3.jpg)
 
 ## 7. Referencias
 
