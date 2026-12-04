@@ -129,7 +129,7 @@ networks:
 
    Se levantan los cuatro contenedores correctamente:
 
-   ![docker compose up -d](capturas/img 1.jpg)
+   ![docker compose up -d](capturas/img1.jpg)
 
 9. **Comprobación del estado** de los servicios con:
 
@@ -139,7 +139,7 @@ networks:
 
    Los cuatro contenedores están en estado `Up`, y `https-portal` aparece como `healthy` con los puertos 80 y 443 publicados:
 
-   ![docker compose ps](capturas/img 2.jpg)
+   ![docker compose ps](capturas/img2.jpg)
 
 10. **Acceso al sitio web** desde el navegador mediante el dominio. HTTPS-PORTAL solicita el certificado a Let's Encrypt y lo renueva automáticamente.
 
@@ -147,7 +147,7 @@ networks:
 
 El sitio PrestaShop está disponible en **https://ilopeyr.serveftp.com** con HTTPS habilitado:
 
-![Sitio web con HTTPS](capturas/img 3.jpg)
+![Sitio web con HTTPS](capturas/img3.jpg)
 
 ## 7. Referencias
 
