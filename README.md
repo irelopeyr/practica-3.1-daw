@@ -5,7 +5,6 @@ En esta práctica se habilita el protocolo **HTTPS** en una tienda **PrestaShop*
 
 ## 2. Enlaces de entrega
 
-- **Repositorio de GitHub:** `COMPLETAR: URL del repositorio`
 - **Sitio web con HTTPS:** https://ilopeyr.serveftp.com
 
 ## 3. Entorno utilizado
